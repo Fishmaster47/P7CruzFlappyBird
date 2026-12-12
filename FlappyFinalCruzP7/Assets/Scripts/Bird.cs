@@ -36,6 +36,9 @@ public class Bird : MonoBehaviour
         isDead = true;
         anim.SetTrigger("Die");
         GameController.instance.BirdDied();
+<<<<<<< HEAD
 
+=======
+>>>>>>> e5817ffe2fca3cc5493428e6e71f026ddbecea87
     }
 }
