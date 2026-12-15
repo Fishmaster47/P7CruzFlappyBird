@@ -5,18 +5,10 @@ using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
 {
-<<<<<<< HEAD
-
-    public GameObject gameOverText;
-    public bool gameOver = false;
-    public static GameController instance;
-    // Start is called before the first frame update
-=======
     public GameObject gameOverText;
     public bool gameOver = false;
 
     public static GameController instance;
->>>>>>> e5817ffe2fca3cc5493428e6e71f026ddbecea87
 
     void Awake()
     {
@@ -29,10 +21,7 @@ public class GameController : MonoBehaviour
             Destroy(gameObject);
         }
     }
-<<<<<<< HEAD
-=======
     // Start is called before the first frame update
->>>>>>> e5817ffe2fca3cc5493428e6e71f026ddbecea87
     void Start()
     {
 
@@ -43,17 +32,11 @@ public class GameController : MonoBehaviour
     {
         if (gameOver == true && (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)))
         {
-<<<<<<< HEAD
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
-    }
-=======
 
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 
->>>>>>> e5817ffe2fca3cc5493428e6e71f026ddbecea87
     public void BirdDied()
     {
         gameOverText.SetActive(true);
