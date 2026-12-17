@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms.Impl;
+using UnityEngine.UI;
 
 public class GameController : MonoBehaviour
 {
@@ -9,6 +11,12 @@ public class GameController : MonoBehaviour
     public bool gameOver = false;
 
     public static GameController instance;
+    public float scrollSpeed = -1.5f;
+    private float score = 0;
+    public Text scoreText;
+
+    public AudioClip scoreSound;
+    AudioSource audioSource;
 
     void Awake()
     {
@@ -24,7 +32,7 @@ public class GameController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -37,6 +45,16 @@ public class GameController : MonoBehaviour
         }
     }
 
+    public void BirdScored()
+    {
+        if (gameOver)
+        {
+            return;
+        }
+        score++;
+        scoreText.text = "score, yo! : " + score.ToString();
+        audioSource.PlayOneShot(scoreSound);
+    }
     public void BirdDied()
     {
         gameOverText.SetActive(true);
